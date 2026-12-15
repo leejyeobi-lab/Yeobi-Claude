@@ -21,12 +21,10 @@ def one(html_):
 # ---------- 1. 표지 ----------
 PAGES.append(("cover", None, f'''
 <div class="cv-band"></div>
-<div class="cv-top"><span>Yeobi-Claude 리서치</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
+<div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
-  <b>매크로 Strategist</b> 투자전략 에이전트<br><span>research-strategist</span><br>
-  <b>채권운용 Analyst</b> 채권 운용역 에이전트<br><span>pm-fixed-income</span><br>
-  <b>Data</b> 데이터 수집·가공 에이전트<br><span>data-engineer</span>
+  <b style="font-size:15px">이종엽</b>
  </div>
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>
@@ -229,18 +227,18 @@ page("Ⅸ. 자산별 시사점과 한국", section(
      "금리차 확대는 원화 약세와 외국인 채권 자금 유출 압력. 한국은행이 2027년 1월 회의에서 한 번 더 올릴지가 국고채 방향을 결정",
      "주식은 금리보다 <b>AI·반도체 이익 경로</b>가 더 중요. 다만 연준 인상 종료가 확인되는 시점이 외국인 순매수 전환의 계기가 될 가능성"],
     panel("한미 기준금리 (상단)", img("c09_kr_us"), "한국은행 (2026-11-26) 인용 보도, Federal Reserve, 자체 시나리오"),
-    panel("자산별 전략 (기본 시나리오 기준)", asset_tbl, "자체 판단 (pm-fixed-income, pm-equity 에이전트)")))
+    panel("자산별 전략 (기본 시나리오 기준)", asset_tbl, "자체 판단")))
 
 # ---------- 13. Ⅹ ----------
 inv = '''<div class="quote" style="font-size:15px;line-height:1.85">
-<div class="qh">경력 10년 차 투자자 (investor-experienced)</div>
+<div class="qh">경력 10년 차 투자자 관점</div>
 <p>"시장이 이미 두 번 인상을 반영했다면, 내 포트폴리오에서 중요한 건 '세 번째 인상이 있느냐'다. 1/13 CPI 결과를 보고 단기채 비중을 정하겠다."</p>
 <p>"비둘기 25%는 꽤 높게 잡은 것 같다. 근거인 AI 크레딧 경색이 실제 실물로 번지는 증거가 아직은 부족해 보인다."</p>
 <div class="qh2">답변</div>
 <p>동의. 그래서 비둘기 시나리오는 '고용 감소 지속 + 크레딧 경색' 두 조건이 동시에 켜질 때로 정의했고, 점검표로 매월 확인한다.</p>
 </div>'''
 nov = '''<div class="quote" style="font-size:15px;line-height:1.85">
-<div class="qh">투자 경력 6개월~1년 투자자 (investor-novice)</div>
+<div class="qh">투자 경력 6개월~1년 투자자 관점</div>
 <p>"점도표가 뭔지, 왜 4.6%가 '두 번 인상'인지 처음엔 이해가 안 됐다."</p>
 <p>"금리가 오르면 주식은 무조건 떨어지는 건가? 예금이랑 단기채 중 뭐가 나은지도 궁금하다."</p>
 <div class="qh2">답변</div>
@@ -250,7 +248,7 @@ nov = '''<div class="quote" style="font-size:15px;line-height:1.85">
 fb = bullets(["<b>점검표 추가</b>: 경력 투자자의 '비둘기 25%의 근거' 질문에 따라 비둘기 시나리오의 전제를 두 조건(고용 감소 + 크레딧 경색)으로 좁히고 Ⅷ장 점검표로 추적",
               "<b>용어 풀이 보강</b>: 초보 투자자 질문을 반영해 점도표·목표범위 중간값·확률 가중 금리를 각 차트 주석에 설명",
               "<b>발표 일정 명시</b>: 두 투자자 모두 '언제 무엇을 보면 되는지'를 물어 1/8 고용, 1/13 CPI, 1/27 FOMC를 요약·점검표에 반복 배치"])
-page("Ⅹ. 투자자 검증", f'<h2>두 투자자 에이전트의 반응과 질문</h2><div class="two">{inv}{nov}</div>'
+page("Ⅹ. 투자자 검증", f'<h2>투자자 관점에서 받은 질문과 답변</h2><div class="two">{inv}{nov}</div>'
      f'<h2 style="margin-top:22px">피드백 반영 사항</h2>{fb}')
 
 # ---------- 14. Appendix ----------
@@ -270,7 +268,7 @@ page("Appendix. 출처", '<h2>주요 출처</h2><ol class="srcs">' + "".join(f"<
 # ---------- 15. Compliance ----------
 PAGES.append(("std", "Compliance Notice", '''
 <div class="comp">
-<p>본 자료는 Yeobi-Claude 저장소의 AI 에이전트 팀(research-strategist, pm-fixed-income, data-engineer 등)이 공개 보도·공시를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
+<p>본 자료는 이종엽이 공개 보도·공시를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
 <p>본 자료는 특정 금융투자상품의 매수·매도를 권유하기 위한 것이 아니며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.</p>
 <p>본 자료의 수치는 2026년 12월 15일까지의 공개 정보를 기준으로 하며, 2차 출처를 인용한 수치는 원문과 다를 수 있습니다. [확인 필요]로 표시된 항목은 원문 확인 전까지 참고용으로만 사용해야 합니다.</p>
 <p>시나리오 확률과 점검표 임계치는 팀의 판단이며 통계 모형으로 검증한 값이 아닙니다. 블룸버그 등 유료 데이터에는 접근하지 않았습니다.</p>

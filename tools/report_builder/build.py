@@ -254,11 +254,10 @@ V = '<span class="chk">[확인 필요]</span>'
 
 PAGES.append(("cover", None, f'''
 <div class="cv-band"></div>
-<div class="cv-top"><span>Yeobi-Claude 리서치</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
+<div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
-  <b>크레딧 Analyst</b> 데이터 수집·가공 에이전트<br><span>data-engineer</span><br>
-  <b>채권운용 Analyst</b> 채권 운용역 에이전트<br><span>pm-fixed-income</span>
+  <b style="font-size:15px">이종엽</b>
  </div>
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
@@ -509,7 +508,7 @@ page("Appendix. 출처", '<h2>주요 출처</h2><ol class="srcs">' + "".join(f"<
 # ---------- Compliance ----------
 PAGES.append(("std", "Compliance Notice", '''
 <div class="comp">
-<p>본 자료는 Yeobi-Claude 저장소의 AI 에이전트 팀(data-engineer, pm-fixed-income)이 공개 보도·공시·증권사 리포트를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
+<p>본 자료는 이종엽이 공개 보도·공시·증권사 리포트를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
 <p>본 자료는 특정 금융투자상품의 매수·매도를 권유하기 위한 것이 아니며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.</p>
 <p>본 자료의 수치는 2026년 12월 15일까지의 공개 정보를 기준으로 하며, 2차 출처를 인용한 수치는 원문과 다를 수 있습니다. [확인 필요]로 표시된 항목은 원문 확인 전까지 참고용으로만 사용해야 합니다.</p>
 <p>블룸버그·ICE 등 유료 데이터에는 접근하지 않았으며, 차트 일부는 보도에 인용된 값을 재구성하거나 예시 계산한 것입니다.</p>
