@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import rb_common as R  # noqa: E402
+from cover_art import fed_art  # noqa: E402
 from rb_common import esc, img, page, panel, table, section, bullets, V, PAGES  # noqa: E402
 
 R.setup(sys.argv[2], sys.argv[3], "2027 연준 금리 전망 | 2026.12.15")
@@ -30,7 +31,7 @@ PAGES.append(("cover", None, f'''
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>
   <div class="cv-sub">인상은 두 번 더, 끝은 상반기</div>
-  <div class="cv-art"><div class="ftitle">정책금리 경로와 12월 점도표 중간값</div>{img("c01_policy_path")}<div class="src">자료: Federal Reserve<br>주: 목표범위 중간값 기준. 점도표는 연말 중간값</div></div>
+  <div class="cv-art">{fed_art()}</div>
  </div>
 </div>''', ""))
 

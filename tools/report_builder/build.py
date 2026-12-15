@@ -8,6 +8,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cover_art import credit_art  # noqa: E402
+
 OUT_DIR = Path(sys.argv[1])
 FONT_DIR = Path(sys.argv[2]).resolve()
 
@@ -273,7 +276,7 @@ PAGES.append(("cover", None, f'''
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
   <div class="cv-sub">균열은 가장 약한 고리에서 시작된다</div>
-  <div class="cv-art"><div class="ftitle">데이터센터 부채만 따로 넓어진 스프레드 (최근 3개월)</div>{img("c02_spread_chg_cw")}<div class="src">자료: Reuters, Advalorem</div></div>
+  <div class="cv-art">{credit_art()}</div>
  </div>
 </div>''', ""))
 
