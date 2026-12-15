@@ -21,11 +21,11 @@ def one(html_):
 # ---------- 1. 표지 ----------
 PAGES.append(("cover", None, f'''
 <div class="cv-band"></div>
-<div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
+<div class="cv-top"><span>Lucyeobi Research</span><span class="cv-date">{DATE}</span><span>리서치 리포트</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
   <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M4 4 L13 15 L22 4 M13 15 V25" stroke="#1B2A41" stroke-width="3" fill="none" stroke-linecap="square"/><rect x="11" y="13" width="4" height="4" fill="#E4572E"/></svg><b>Yeobi</b><span class="wm">Research</span></div>
+  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M5 3 V24 H21" stroke="#1B2A41" stroke-width="3.4" fill="none" stroke-linecap="square"/><rect x="18" y="5" width="6" height="6" fill="#E4572E"/></svg><b>Lucyeobi</b><span class="wm">Research</span></div>
  </div>
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>
@@ -170,7 +170,7 @@ page("Ⅵ. 월가 전망: 두 번 인상 vs 동결 vs 인하", one(section(
     None,
     ["Reuters 조사(12/11)에서 다수 증권사가 2027년 <b>최소 두 번 인상</b>을 예상. JPMorgan·BofA·Deutsche Bank는 1월과 3월 인상으로 시점까지 같음",
      "반대편에는 동결(HSBC·Wells Fargo·Standard Chartered)과 하반기 세 번 인하(Citigroup)가 있음. 의견 차이의 핵심은 <b>고용 둔화를 얼마나 심각하게 보는지</b>",
-     "Yeobi 하우스뷰는 컨센서스와 같은 '두 번 인상'이지만, 비둘기 시나리오(인하)에 25%를 배정해 시장보다 하방 위험을 더 크게 봄"],
+     "Lucyeobi 하우스뷰는 컨센서스와 같은 '두 번 인상'이지만, 비둘기 시나리오(인하)에 25%를 배정해 시장보다 하방 위험을 더 크게 봄"],
     panel("주요 IB 2027년 연준 전망", ib_tbl, "Reuters Factbox (2026-12-01, 2026-12-11) 인용 보도",
           "일부는 12월 FOMC 이전 전망. 연말 상단은 보도된 경로로 자체 계산"),
     "")))

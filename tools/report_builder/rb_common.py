@@ -24,7 +24,7 @@ PAGES = []
 
 
 def header():
-    return f'<div class="hdr"><div class="brand">YEOBI <b>RESEARCH</b></div><div class="rtitle">{esc(HEADER_TITLE)}</div></div>'
+    return f'<div class="hdr"><div class="brand">LUCYEOBI <b>RESEARCH</b></div><div class="rtitle">{esc(HEADER_TITLE)}</div></div>'
 
 
 def page(title, body, cls=""):
@@ -65,7 +65,7 @@ def render(doc_title):
         if kind == "cover":
             parts.append(f'<section class="pg cover">{body}</section>')
             continue
-        foot = f'<div class="ftr"><span>{idx}</span><span>YEOBI RESEARCH</span></div>'
+        foot = f'<div class="ftr"><span>{idx}</span><span>LUCYEOBI RESEARCH</span></div>'
         if kind == "toc":
             parts.append(f'<section class="pg">{header()}<div class="toc"><div class="toc-l">Contents</div><div class="toc-r">{body}</div></div>{foot}</section>')
             continue
@@ -143,6 +143,9 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
 .cv-logo b {{ font-weight:700; color:{NAVY}; }} .cv-auth .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin:0 0 0 -3px; display:inline; }}
 .cv-logo {{ gap:9px !important; font-size:21px !important; }}
+.cv-band {{ border-top:1.6px solid {NAVY} !important; }}
+.cv-band::before {{ content:""; position:absolute; left:0; top:-4.2px; width:20mm; height:6.8px; background:#E4572E; }}
+.hdr::after {{ content:""; position:absolute; left:0; bottom:-2.6px; width:12mm; height:3.6px; background:#E4572E; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{esc(doc_title)}</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 

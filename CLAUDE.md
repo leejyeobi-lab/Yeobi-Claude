@@ -46,6 +46,7 @@ reports/          최종 보고서 (YYYYMMDD_주제.md)
 - 차트·표는 **`tools/jy-chart-kit/`의 규칙(`AGENTS.md`)과 `jychart` 코드**로 만든다. 잉크 네이비 `#1B2A41` + 코랄 `#E4572E`(강조 1개만), 격자선 없음, "굵은 제목 + 연회색 선 + 차트 + 자료:" 프레임.
 - `자료:` 줄에는 원출처만 쓴다. 본문 강조는 빨강 대신 네이비 굵게.
 - 증권사 등 다른 회사의 로고·브랜드·색 체계는 쓰지 않는다.
-- 작성자는 **Researcher 이종엽**으로 표기한다(표지 왼쪽: 직함·이름, 그 아래 하단에 Yeobi Research 로고: 선으로 그린 Y + 가운데 코랄 점, "Yeobi" 굵게 + "Research" 슬레이트). 표지·고지문·본문에 에이전트 이름(research-strategist 등)을 쓰지 않는다.
+- 작성자는 **Researcher 이종엽**으로 표기한다(표지 왼쪽). 표지·본문에 에이전트 이름(research-strategist 등)을 쓰지 않는다.
+- 브랜드는 **Lucyeobi Research**. 로고: 잉크 네이비 L 획 + 오른쪽 위 코랄 사각, "Lucyeobi" 굵게 + "Research" 슬레이트. 표지 상단은 얇은 잉크 헤어라인 + 왼쪽 시작점 코랄 마커(다색 띠 금지), 본문 머리말은 "LUCYEOBI RESEARCH" + 밑줄 왼쪽 코랄 마커.
 - 파일명은 영문으로 짓는다(한글 파일명은 앱에서 열리지 않는 경우가 있음).
 - 참고 구현: `tools/report_builder/` (`make_charts.py` → 차트 PNG, `build.py` → HTML, `render.js` → PDF).

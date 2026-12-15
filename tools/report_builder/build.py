@@ -216,7 +216,7 @@ PAGES = []
 
 
 def header():
-    return '<div class="hdr"><div class="brand">YEOBI <b>RESEARCH</b></div><div class="rtitle">AI 크레딧 점검 | 2026.12.15</div></div>'
+    return '<div class="hdr"><div class="brand">LUCYEOBI <b>RESEARCH</b></div><div class="rtitle">AI 크레딧 점검 | 2026.12.15</div></div>'
 
 
 def page(title, body, cls=""):
@@ -254,11 +254,11 @@ V = '<span class="chk">[확인 필요]</span>'
 
 PAGES.append(("cover", None, f'''
 <div class="cv-band"></div>
-<div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
+<div class="cv-top"><span>Lucyeobi Research</span><span class="cv-date">{DATE}</span><span>리서치 리포트</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
   <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M4 4 L13 15 L22 4 M13 15 V25" stroke="#1B2A41" stroke-width="3" fill="none" stroke-linecap="square"/><rect x="11" y="13" width="4" height="4" fill="#E4572E"/></svg><b>Yeobi</b><span class="wm">Research</span></div>
+  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M5 3 V24 H21" stroke="#1B2A41" stroke-width="3.4" fill="none" stroke-linecap="square"/><rect x="18" y="5" width="6" height="6" fill="#E4572E"/></svg><b>Lucyeobi</b><span class="wm">Research</span></div>
  </div>
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
@@ -473,7 +473,7 @@ page("Ⅶ-②. 조기 경보 대시보드", f'''
 <div class="src">자료: 자체 판단. 주: 임계치는 팀 판단이며, 과거 시계열로 검증한 값이 아님</div>''')
 
 # ---------- Ⅷ ----------
-cmp_tbl = table(["항목", "KB증권 (2026-11-02)", "하나증권 (2026-11-20)", "Yeobi Research (2026-12-15)"], [
+cmp_tbl = table(["항목", "KB증권 (2026-11-02)", "하나증권 (2026-11-20)", "Lucyeobi Research (2026-12-15)"], [
     ["미 연준 경로", "2026년 12월·2027년 3월 25bp씩 인상 (4.50%)", "12월·3월 인상, 최종 4.5% 후 동결", "12/9 인상 확인 (4.00~4.25%). 3월 추가 인상 가능성 유지"],
     ["AI 크레딧 시각", "AI 투자 회사채 발행이 미 국채 공급 부담", "AI 투자는 '성장 스토리이자 부채 스토리'. 신용 불안은 하위등급부터", "균열은 네오클라우드부터, 다음 시험대는 오라클"],
     ["점검 포인트", "기간 프리미엄 상방 압력", "CCC → B·BB·BBB로 스트레스 확산 여부", "오라클 등급, 공사 중단 확산, 발행 재개"],
@@ -498,7 +498,7 @@ def render():
         if kind == "cover":
             parts.append(f'<section class="pg cover">{body}</section>')
             continue
-        foot = f'<div class="ftr"><span>{idx}</span><span>YEOBI RESEARCH</span></div>'
+        foot = f'<div class="ftr"><span>{idx}</span><span>LUCYEOBI RESEARCH</span></div>'
         if kind == "toc":
             parts.append(f'<section class="pg">{header()}<div class="toc"><div class="toc-l">Contents</div><div class="toc-r">{body}</div></div>{foot}</section>')
             continue
@@ -576,6 +576,9 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
 .cv-logo b {{ font-weight:700; color:{NAVY}; }} .cv-auth .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin:0 0 0 -3px; display:inline; }}
 .cv-logo {{ gap:9px !important; font-size:21px !important; }}
+.cv-band {{ border-top:1.6px solid {NAVY} !important; }}
+.cv-band::before {{ content:""; position:absolute; left:0; top:-4.2px; width:20mm; height:6.8px; background:#E4572E; }}
+.hdr::after {{ content:""; position:absolute; left:0; bottom:-2.6px; width:12mm; height:3.6px; background:#E4572E; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 크레딧 점검</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 
