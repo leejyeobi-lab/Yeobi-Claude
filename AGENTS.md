@@ -50,3 +50,9 @@ bash tools/report_builder/run.sh fed2027 reports/20261215_Fed_2027_Outlook.pdf
 3. `<주제>/build.py`: `rb_common`의 `page()`, `section()`, `panel()`, `table()`로 페이지를 쓰고, 표지는 `cover_art.py`의 `cover_html()` + 주제에 맞는 `*_full()` 일러스트(없으면 새로 그림)를 쓴다.
 4. `bash tools/report_builder/run.sh <주제> reports/YYYYMMDD_Topic.pdf` 실행. 출력에 `no overflow`가 나와야 한다.
 5. PDF 페이지를 이미지로 확인(`pdftoppm -r 50 -png`)하고, 마크다운 보고서(출처 링크 포함)를 함께 저장한다.
+
+## 6. 대형 PPT(40~50쪽) 작업 방식
+
+- 사용자가 목차를 **계층형(대목차 - 중목차 - 소목차)** 으로 준다. 구성·논지·순서는 사용자가 정하며, 에이전트는 이를 임의로 바꾸지 않고 슬라이드에 1:1로 대응시킨다. 빠진 데이터나 모호한 지시만 질문한다.
+- 데이터는 ① API(중앙은행·통계기관 등)로 직접 가져오거나 ② Reuters 등 기사에 실린 차트·표의 데이터를 옮겨 jy-chart-kit으로 다시 그린다. ②의 경우 `자료:`에는 기사에 표기된 **원출처 이름만** 쓴다(예: LSEG Datastream). 기사 그래픽 디자인·문장은 복제하지 않는다.
+- API 키는 파일에 저장하지 않고 실행 환경의 자격증명 기능으로 받는다. 필요한 API 호스트는 환경 네트워크 허용 목록에 추가한다.

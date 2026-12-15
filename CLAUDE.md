@@ -52,3 +52,9 @@ reports/          최종 보고서 (YYYYMMDD_주제.md)
 - 파일명은 영문으로 짓는다(한글 파일명은 앱에서 열리지 않는 경우가 있음).
 - 구현: `bash tools/report_builder/setup.sh`(최초 1회) → `bash tools/report_builder/run.sh <주제폴더> reports/YYYYMMDD_Topic.pdf`. 주제폴더(`ai_credit/`, `fed2027/`)마다 `make_charts.py`·`build.py`, 공통은 `rb_common.py`·`cover_art.py`·`render.js`.
 - Codex·GPT-6.3 Astra용 지침은 루트 `AGENTS.md`(이 파일과 같은 규칙), 프롬프트 예시는 `docs/ASTRA_PROMPTS.md`.
+
+## 대형 PPT(40~50쪽) 작업 방식
+
+- 사용자가 목차를 **계층형(대목차 - 중목차 - 소목차)** 으로 준다. 구성·논지·순서는 사용자가 정하며, 에이전트는 이를 임의로 바꾸지 않고 슬라이드에 1:1로 대응시킨다. 빠진 데이터나 모호한 지시만 질문한다.
+- 데이터는 ① API(중앙은행·통계기관 등)로 직접 가져오거나 ② Reuters 등 기사에 실린 차트·표의 데이터를 옮겨 jy-chart-kit으로 다시 그린다. ②의 경우 `자료:`에는 기사에 표기된 **원출처 이름만** 쓴다(예: LSEG Datastream). 기사 그래픽 디자인·문장은 복제하지 않는다.
+- API 키는 파일에 저장하지 않고 실행 환경의 자격증명 기능으로 받는다. 필요한 API 호스트는 환경 네트워크 허용 목록에 추가한다.
