@@ -1,0 +1,10 @@
+{
+ "_설명": "자동 판별이 틀린 차트 보정. 키는 out/data.json 의 key. axis: {계열이름: 'L' 또는 'R'}, cats: [카테고리 라벨]",
+ "p46_0135_0379": {
+  "axis": {
+   "Oracle CDS 5Y Spread": "R",
+   "HY Index Spread": "L",
+   "IG Index Spread": "L"
+  }
+ }
+}

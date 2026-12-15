@@ -39,3 +39,12 @@ data/raw/         수집 원본 데이터
 data/processed/   가공 데이터
 reports/          최종 보고서 (YYYYMMDD_주제.md)
 ```
+
+## 보고서·차트 양식
+
+- 최종 보고서는 **애널리스트 리포트 양식 PDF**(A4 가로)로 만든다. 구성: 표지 → 목차 → Executive Summary → 섹션별 페이지(헤드라인 + 불릿 + 차트·표 2개) → 출처 → Compliance Notice.
+- 차트·표는 **`tools/jy-chart-kit/`의 규칙(`AGENTS.md`)과 `jychart` 코드**로 만든다. 잉크 네이비 `#1B2A41` + 코랄 `#E4572E`(강조 1개만), 격자선 없음, "굵은 제목 + 연회색 선 + 차트 + 자료:" 프레임.
+- `자료:` 줄에는 원출처만 쓴다. 본문 강조는 빨강 대신 네이비 굵게.
+- 증권사 등 다른 회사의 로고·브랜드·색 체계는 쓰지 않는다.
+- 파일명은 영문으로 짓는다(한글 파일명은 앱에서 열리지 않는 경우가 있음).
+- 참고 구현: `tools/report_builder/` (`make_charts.py` → 차트 PNG, `build.py` → HTML, `render.js` → PDF).
