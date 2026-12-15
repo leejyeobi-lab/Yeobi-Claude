@@ -136,6 +136,11 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-art {{ width:150mm; }} .cv-art img.chart {{ max-height:82mm; }}
 .cv-logo {{ margin-top:8mm; font-size:20px; font-weight:700; color:{NAVY}; display:flex; align-items:center; gap:8px; }}
 .cv-logo .mark {{ display:inline-flex; width:26px; height:26px; background:{NAVY}; color:#fff; border-radius:50%; align-items:center; justify-content:center; font-size:15px; font-weight:900; }}
+.cv-auth {{ display:flex; flex-direction:column; padding-right:14mm; }}
+.cv-person {{ border-top:2px solid {NAVY}; padding-top:9px; width:62mm; }}
+.cv-role {{ font-size:12.5px; color:#555; letter-spacing:.6px; }}
+.cv-name {{ font-size:20px; font-weight:700; color:#111; margin-top:3px; letter-spacing:1px; }}
+.cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{esc(doc_title)}</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 

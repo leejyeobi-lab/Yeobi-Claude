@@ -257,13 +257,13 @@ PAGES.append(("cover", None, f'''
 <div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
-  <b style="font-size:15px">이종엽</b>
+  <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
+  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
  </div>
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
   <div class="cv-sub">균열은 가장 약한 고리에서 시작된다</div>
   <div class="cv-art"><div class="ftitle">데이터센터 부채만 따로 넓어진 스프레드 (최근 3개월)</div>{img("c02_spread_chg_cw")}<div class="src">자료: Reuters (2026-12-02) 인용 보도, Advalorem</div></div>
-  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
  </div>
 </div>''', ""))
 
@@ -595,6 +595,11 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-art {{ width:150mm; }} .cv-art img.chart {{ max-height:82mm; }}
 .cv-logo {{ margin-top:8mm; font-size:20px; font-weight:700; color:{NAVY}; display:flex; align-items:center; gap:8px; }}
 .cv-logo .mark {{ display:inline-flex; width:26px; height:26px; background:{NAVY}; color:#fff; border-radius:50%; align-items:center; justify-content:center; font-size:15px; font-weight:900; }}
+.cv-auth {{ display:flex; flex-direction:column; padding-right:14mm; }}
+.cv-person {{ border-top:2px solid {NAVY}; padding-top:9px; width:62mm; }}
+.cv-role {{ font-size:12.5px; color:#555; letter-spacing:.6px; }}
+.cv-name {{ font-size:20px; font-weight:700; color:#111; margin-top:3px; letter-spacing:1px; }}
+.cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 크레딧 점검</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 

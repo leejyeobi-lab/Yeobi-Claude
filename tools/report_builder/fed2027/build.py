@@ -24,13 +24,13 @@ PAGES.append(("cover", None, f'''
 <div class="cv-top"><span>리서치 리포트</span><span class="cv-date">{DATE}</span><span>YEOBI RESEARCH</span></div>
 <div class="cv-grid">
  <div class="cv-auth">
-  <b style="font-size:15px">이종엽</b>
+  <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
+  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
  </div>
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>
   <div class="cv-sub">인상은 두 번 더, 끝은 상반기</div>
   <div class="cv-art"><div class="ftitle">정책금리 실제 경로와 시장 내재 경로</div>{img("c01_policy_path")}<div class="src">자료: Federal Reserve, CME FedWatch (2026-12-11)<br>주: 목표범위 중간값 기준. 시장 내재 경로는 회의별 확률 가중 평균(CME 화면 재인용)</div></div>
-  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
  </div>
 </div>''', ""))
 
