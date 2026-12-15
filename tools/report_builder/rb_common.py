@@ -2,6 +2,7 @@
 사용: import rb_common as R; R.setup(font_dir, chart_dir, brand_title); R.page(...); R.write(out_dir, doc_title)
 """
 import html
+import re
 from pathlib import Path
 
 NAVY = "#1B2A41"; MID = "#7D8FA6"; LIGHT = "#C9D3DF"; TEXT = "#1E1E1E"
@@ -31,10 +32,19 @@ def page(title, body, cls=""):
     PAGES.append(("std", title, body, cls))
 
 
+
+def clean_src(src):
+    """자료 줄은 원출처 이름만: 괄호(일자·매체), '인용 보도'·'인용' 제거."""
+    s = re.sub(r"\s*\([^()]*\)", "", src)
+    s = re.sub(r"\s*인용 보도|\s*인용", "", s)
+    parts = [p.strip() for p in s.split(",") if p.strip()]
+    return ", ".join(dict.fromkeys(parts))
+
+
 def panel(title, content, src, note=None):
     n = f"<br>주: {esc(note)}" if note else ""
     return (f'<div class="panel"><div class="ptitle">{esc(title)}</div><div class="pbody">{content}</div>'
-            f'<div class="src">자료: {esc(src)}{n}</div></div>')
+            f'<div class="src">자료: {esc(clean_src(src))}{n}</div></div>')
 
 
 def bullets(items):

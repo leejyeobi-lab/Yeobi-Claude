@@ -4,6 +4,7 @@ HTML을 생성하고 Playwright(Chromium)로 PDF를 출력한다.
 차트는 외부 라이브러리 없이 인라인 SVG로 직접 그린다.
 """
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -223,10 +224,19 @@ def page(title, body, cls=""):
     PAGES.append(("std", title, body, cls))
 
 
+
+def clean_src(src):
+    """자료 줄은 원출처 이름만: 괄호(일자·매체), '인용 보도'·'인용' 제거."""
+    s = re.sub(r"\s*\([^()]*\)", "", src)
+    s = re.sub(r"\s*인용 보도|\s*인용", "", s)
+    parts = [p.strip() for p in s.split(",") if p.strip()]
+    return ", ".join(dict.fromkeys(parts))
+
+
 def panel(title, content, src, note=None):
     n = f"<br>주: {esc(note)}" if note else ""
     return (f'<div class="panel"><div class="ptitle">{esc(title)}</div><div class="pbody">{content}</div>'
-            f'<div class="src">자료: {esc(src)}{n}</div></div>')
+            f'<div class="src">자료: {esc(clean_src(src))}{n}</div></div>')
 
 
 def bullets(items):
@@ -263,7 +273,7 @@ PAGES.append(("cover", None, f'''
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
   <div class="cv-sub">균열은 가장 약한 고리에서 시작된다</div>
-  <div class="cv-art"><div class="ftitle">데이터센터 부채만 따로 넓어진 스프레드 (최근 3개월)</div>{img("c02_spread_chg_cw")}<div class="src">자료: Reuters (2026-12-02) 인용 보도, Advalorem</div></div>
+  <div class="cv-art"><div class="ftitle">데이터센터 부채만 따로 넓어진 스프레드 (최근 3개월)</div>{img("c02_spread_chg_cw")}<div class="src">자료: Reuters, Advalorem</div></div>
  </div>
 </div>''', ""))
 
