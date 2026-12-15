@@ -31,7 +31,7 @@ PAGES.append(("cover", None, f'''
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>
   <div class="cv-sub">인상은 두 번 더, 끝은 상반기</div>
-  <div class="cv-art"><div class="ftitle">정책금리 실제 경로와 시장 내재 경로</div>{img("c01_policy_path")}<div class="src">자료: Federal Reserve, CME FedWatch (2026-12-11)<br>주: 목표범위 중간값 기준. 시장 내재 경로는 회의별 확률 가중 평균</div></div>
+  <div class="cv-art"><div class="ftitle">정책금리 실제 경로와 시장 내재 경로</div>{img("c01_policy_path")}<div class="src">자료: Federal Reserve, CME FedWatch (2026-12-11)<br>주: 목표범위 중간값 기준. 시장 내재 경로는 회의별 확률 가중 평균(CME 화면 재인용)</div></div>
   <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
  </div>
 </div>''', ""))
@@ -153,7 +153,7 @@ page("Ⅴ. 시장 가격: 1월 인상을 이미 반영", section(
      "금리 수준(12/11): 국채 2년 <b>4.74%</b>, 10년 <b>4.88%</b>, 장단기 차 +14bp. 10년물은 12월 초 5% 근처에서 내려왔지만 여전히 높은 수준",
      "<b>판단</b>: 기본 시나리오(두 번 인상)는 이미 가격에 반영. 채권 수익은 '인상 횟수'보다 <b>인상 종료 시점이 앞당겨지는지</b>에서 나옴"],
     panel("2027년 회의별 인상 확률 (2026-12-11)", fw_tbl, "CME FedWatch (2026-12-11)",
-          "현재 목표범위 4.00~4.25% 대비 누적 인상 횟수. 확률 가중 금리는 목표범위 중간값 기준 자체 계산"),
+          "현재 목표범위 4.00~4.25% 대비 누적 인상 횟수. 확률 가중 금리는 목표범위 중간값 기준 자체 계산. 확률은 대신증권 주간 전략(2026-12-14)에 실린 CME 화면 재인용 [확인 필요]"),
     panel("기준금리와 국채 금리 (2026-12-11)", img("c07_yields"), "Federal Reserve, Nuveen, Forbes 인용")))
 
 # ---------- 9. Ⅵ ----------
