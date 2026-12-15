@@ -272,7 +272,7 @@ toc = [("Executive Summary", 3), ("Ⅰ. 스프레드: 시장은 AI를 하나로 
        ("Ⅱ. 네오클라우드: 가장 약한 고리", 6), ("Ⅲ. 오라클: 다음 시험대", 8),
        ("Ⅳ. 하이퍼스케일러: 발행 중단과 장부 밖 부채", 9), ("Ⅴ. GPU 담보: 가치 하락의 함정", 11),
        ("Ⅵ. 취약도 지도와 전이 경로", 12), ("Ⅶ. 채권 운용 전략", 13), ("Ⅷ. 한국 시장 시사점과 하우스뷰 비교", 15),
-       ("Appendix. 출처", 16)]
+]
 PAGES.append(("toc", None, "".join(f'<div class="toc-row"><span>{esc(t)}</span><span>{p}</span></div>' for t, p in toc), ""))
 
 # ---------- 3. Executive Summary ----------
@@ -488,33 +488,7 @@ page("Ⅷ. 한국 시장 시사점과 하우스뷰 비교", section(
     panel("하우스뷰 비교", cmp_tbl, "KB증권 「2027년 채권시장 전망」, 하나증권 「2027 전망 포럼」"),
     "").replace('<div class="two">', '<div class="one">'))
 
-# ---------- Appendix ----------
-srcs = [
-    "KB증권, 「2027년 채권시장 전망」 (2026-11-02)", "하나증권, 「하나증권 리서치 2027 전망 포럼」 자산배분/해외크레딧 (2026-11-20)",
-    "Apollo, Daily Spark: Credit Is Signaling an AI Capex Slowdown (2026-12-10)", "Reuters (2026-12-02) 인용: Advalorem, The AI Debt Selloff",
-    "Yahoo Finance, Data center securities flash warning signs over AI debt supply", "JunkBondInvestor, Credit Weekly (2026-12-13)",
-    "Luminix, Banks' AI Data Center Loans: Who Is Exposed", "Yahoo Finance / Chip Dispatch, CoreWeave bonds yield 17.9%",
-    "Futu, Bernstein: CoreWeave's debt is at its maximum", "StockTitan, CoreWeave Debt Due Through 2027",
-    "FourWeekMBA, CoreWeave Closes $4.3B Loan at 7.4%", "CNBC, Nscale scrambling for financing (2026-12-11)",
-    "Business Standard / Invezz, Nscale halts Anthropic data centre (2026-12-10)", "NVIDIA, Form 10-Q (2026-10-25 분기) / CNBC (2026-12-09)",
-    "CNBC, Oracle beats as cloud revenue jumps 80% (2026-12-14)", "Oracle, Q2 FY27 Earnings Slides",
-    "Yahoo Finance, Oracle's Credit Risk Nears an 18-Year High", "Fortune, The AI boom's debt bonanza is drying up (2026-12-12)",
-    "Bessemer Trust, Financing the AI Buildout", "IFR / Bisnow / CNBC, Moody's 데이터센터 리스 약정 관련 보도",
-    "Guggenheim Investments, Corporate Credit Quarterly (2026-08)", "Aethir / Frontier Desk / Aju Press, GPU 담보 대출 관련",
-    "Chase / Kiplinger, December 2026 Fed decision"]
-page("Appendix. 출처", '<h2>주요 출처</h2><ol class="srcs">' + "".join(f"<li>{esc(s)}</li>" for s in srcs) + "</ol>"
-     '<div class="src">주: 원문 링크는 저장소의 마크다운 보고서(reports/20261215_AI_신용시장_점검.md)에 정리</div>')
-
-# ---------- Compliance ----------
-PAGES.append(("std", "Compliance Notice", '''
-<div class="comp">
-<p>본 자료는 이종엽이 공개 보도·공시·증권사 리포트를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
-<p>본 자료는 특정 금융투자상품의 매수·매도를 권유하기 위한 것이 아니며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.</p>
-<p>본 자료의 수치는 2026년 12월 15일까지의 공개 정보를 기준으로 하며, 2차 출처를 인용한 수치는 원문과 다를 수 있습니다. [확인 필요]로 표시된 항목은 원문 확인 전까지 참고용으로만 사용해야 합니다.</p>
-<p>블룸버그·ICE 등 유료 데이터에는 접근하지 않았으며, 차트 일부는 보도에 인용된 값을 재구성하거나 예시 계산한 것입니다.</p>
-<p>인용한 KB증권·하나증권 리포트의 견해는 각 사의 것이며, 본 자료는 해당 증권사와 관계가 없습니다.</p>
-</div>''', ""))
-
+# 출처·고지문 페이지는 넣지 않는다 (출처는 저장소 마크다운 보고서에 정리)
 
 # ---------- 렌더링 ----------
 def render():

@@ -39,7 +39,7 @@ toc = [("Executive Summary", 3), ("Ⅰ. 12월 FOMC: 인상과 더 높아진 점�
        ("Ⅱ. 연준의 경제 전망과 워시 의장의 메시지", 5), ("Ⅲ. 물가: 헤드라인은 꺾였지만 근원이 남았다", 6),
        ("Ⅳ. 고용: 식어가지만 무너지지는 않았다", 7), ("Ⅴ. 시장 가격: 1월 인상을 이미 반영", 8),
        ("Ⅵ. 월가 전망: 두 번 인상 vs 동결 vs 인하", 9), ("Ⅶ. 하우스뷰: 시나리오와 확률", 10),
-       ("Ⅷ. 1분기 점검표", 11), ("Ⅸ. 자산별 시사점과 한국", 12), ("Ⅹ. 투자자 검증", 13), ("Appendix. 출처", 14)]
+       ("Ⅷ. 1분기 점검표", 11), ("Ⅸ. 자산별 시사점과 한국", 12), ("Ⅹ. 투자자 검증", 13)]
 PAGES.append(("toc", None, "".join(f'<div class="toc-row"><span>{esc(t)}</span><span>{p}</span></div>' for t, p in toc), ""))
 
 # ---------- 3. Executive Summary ----------
@@ -251,27 +251,6 @@ fb = bullets(["<b>점검표 추가</b>: 경력 투자자의 '비둘기 25%의 �
 page("Ⅹ. 투자자 검증", f'<h2>투자자 관점에서 받은 질문과 답변</h2><div class="two">{inv}{nov}</div>'
      f'<h2 style="margin-top:22px">피드백 반영 사항</h2>{fb}')
 
-# ---------- 14. Appendix ----------
-srcs = [
-    "Federal Reserve, FOMC 기자회견 녹취록 (2026-12-09)", "Federal Reserve, Summary of Economic Projections (2026-09, 2026-12)",
-    "CNBC, Fed rate decision takeaways (2026-12-09)", "Chase, December 2026 Fed raises rates 25bp",
-    "FHLBank Boston, December 9, 2026 FOMC Meeting Analysis", "EY, FOMC Meeting December 8-9, 2026",
-    "US Bank, Fed increases rates for second time in 2026", "Fortune, Warsh on Trump email (2026-12-09)",
-    "BLS, Employment Situation November 2026 (2026-12-04)", "Babypips, Benzinga: November 2026 jobs report",
-    "BLS CPI November 2026 인용: Yahoo Finance, StockTitan (2026-12-10)", "CNBC, Fed approves rate hike (2026-09-16)",
-    "Reuters Factbox: Wall St brokerages expect Fed to raise rates in 2027 (2026-12-01, 12-11)",
-    "CME FedWatch (2026-12-11), Gate/Jin10·KuCoin 인용 보도", "Nuveen, Fixed income weekly commentary / Forbes Treasury rates (2026-12-11)",
-    "이투데이·전자신문, 한국은행 11월 금통위 (2026-11-26)", "Yeobi Research, 「AI 크레딧 점검」 (2026-12-15)"]
-page("Appendix. 출처", '<h2>주요 출처</h2><ol class="srcs">' + "".join(f"<li>{esc(s)}</li>" for s in srcs) + "</ol>"
-     '<div class="src">주: 원문 링크는 저장소의 마크다운 보고서(reports/20261215_Fed_2027_Outlook.md)에 정리</div>')
-
-# ---------- 15. Compliance ----------
-PAGES.append(("std", "Compliance Notice", '''
-<div class="comp">
-<p>본 자료는 이종엽이 공개 보도·공시를 바탕으로 작성한 <b>참고용 분석</b>입니다.</p>
-<p>본 자료는 특정 금융투자상품의 매수·매도를 권유하기 위한 것이 아니며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.</p>
-<p>본 자료의 수치는 2026년 12월 15일까지의 공개 정보를 기준으로 하며, 2차 출처를 인용한 수치는 원문과 다를 수 있습니다. [확인 필요]로 표시된 항목은 원문 확인 전까지 참고용으로만 사용해야 합니다.</p>
-<p>시나리오 확률과 점검표 임계치는 팀의 판단이며 통계 모형으로 검증한 값이 아닙니다. 블룸버그 등 유료 데이터에는 접근하지 않았습니다.</p>
-</div>''', ""))
+# 출처·고지문 페이지는 넣지 않는다 (출처는 저장소 마크다운 보고서에 정리)
 
 R.write(sys.argv[1], "2027 연준 금리 전망")
