@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cover_art import credit_art  # noqa: E402
+from cover_art import credit_full, cover_html  # noqa: E402
 
 OUT_DIR = Path(sys.argv[1])
 FONT_DIR = Path(sys.argv[2]).resolve()
@@ -265,20 +265,7 @@ V = '<span class="chk">[확인 필요]</span>'
 # ---------- 1. 표지 ----------
 
 
-PAGES.append(("cover", None, f'''
-<div class="cv-band"></div>
-<div class="cv-top"><span>Lucyeobi Research</span><span class="cv-date">{DATE}</span><span>리서치 리포트</span></div>
-<div class="cv-grid">
- <div class="cv-auth">
-  <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M5 3 V24 H21" stroke="#1B2A41" stroke-width="3.4" fill="none" stroke-linecap="square"/><rect x="18" y="5" width="6" height="6" fill="#E4572E"/></svg><b>Lucyeobi</b><span class="wm">Research</span></div>
- </div>
- <div class="cv-main">
-  <div class="cv-title">AI 크레딧 점검</div>
-  <div class="cv-sub">균열은 가장 약한 고리에서 시작된다</div>
-  <div class="cv-art">{credit_art()}</div>
- </div>
-</div>''', ""))
+PAGES.append(("cover", None, cover_html(credit_full(), "AI 크레딧 점검", "균열은 가장 약한 고리에서 시작된다", DATE), ""))
 
 # ---------- 2. 목차 ----------
 toc = [("Executive Summary", 3), ("Ⅰ. 스프레드: 시장은 AI를 하나로 보지 않는다", 5),
@@ -592,6 +579,14 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-band {{ border-top:1.6px solid {NAVY} !important; }}
 .cv-band::before {{ content:""; position:absolute; left:0; top:-4.2px; width:20mm; height:6.8px; background:#E4572E; }}
 .hdr::after {{ content:""; position:absolute; left:0; bottom:-2.6px; width:12mm; height:3.6px; background:#E4572E; }}
+.cv-bg {{ position:absolute; inset:0; z-index:0; }} .cv-bg svg {{ display:block; }}
+.cover > div:not(.cv-bg) {{ z-index:1; }}
+.cv-hero {{ position:absolute; top:46mm; left:16mm; width:150mm; }}
+.cv-hero .cv-title {{ font-size:44px; }} .cv-hero .cv-sub {{ font-size:22px; margin-top:12px; }}
+.cv-foot {{ position:absolute; left:16mm; bottom:24mm; }}
+.cv-foot .cv-person {{ width:62mm; border-top:2px solid {NAVY}; padding-top:9px; }}
+.cv-foot .cv-logo {{ margin-top:12mm; }}
+.cv-foot .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin-left:-3px; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 크레딧 점검</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 

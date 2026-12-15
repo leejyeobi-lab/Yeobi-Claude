@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import rb_common as R  # noqa: E402
-from cover_art import fed_art  # noqa: E402
+from cover_art import fed_full, cover_html  # noqa: E402
 from rb_common import esc, img, page, panel, table, section, bullets, V, PAGES  # noqa: E402
 
 R.setup(sys.argv[2], sys.argv[3], "2027 연준 금리 전망 | 2026.12.15")
@@ -20,20 +20,7 @@ def one(html_):
 
 
 # ---------- 1. 표지 ----------
-PAGES.append(("cover", None, f'''
-<div class="cv-band"></div>
-<div class="cv-top"><span>Lucyeobi Research</span><span class="cv-date">{DATE}</span><span>리서치 리포트</span></div>
-<div class="cv-grid">
- <div class="cv-auth">
-  <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M5 3 V24 H21" stroke="#1B2A41" stroke-width="3.4" fill="none" stroke-linecap="square"/><rect x="18" y="5" width="6" height="6" fill="#E4572E"/></svg><b>Lucyeobi</b><span class="wm">Research</span></div>
- </div>
- <div class="cv-main">
-  <div class="cv-title">2027 연준 금리 전망</div>
-  <div class="cv-sub">인상은 두 번 더, 끝은 상반기</div>
-  <div class="cv-art">{fed_art()}</div>
- </div>
-</div>''', ""))
+PAGES.append(("cover", None, cover_html(fed_full(), "2027 연준 금리 전망", "인상은 두 번 더, 끝은 상반기", DATE), ""))
 
 # ---------- 2. 목차 ----------
 toc = [("Executive Summary", 3), ("Ⅰ. 12월 FOMC: 인상과 더 높아진 점도표", 4),

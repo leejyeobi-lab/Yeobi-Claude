@@ -48,6 +48,6 @@ reports/          최종 보고서 (YYYYMMDD_주제.md)
 - 증권사 등 다른 회사의 로고·브랜드·색 체계는 쓰지 않는다.
 - 작성자는 **Researcher 이종엽**으로 표기한다(표지 왼쪽). 표지·본문에 에이전트 이름(research-strategist 등)을 쓰지 않는다.
 - 브랜드는 **Lucyeobi Research**. 로고: 잉크 네이비 L 획 + 오른쪽 위 코랄 사각, "Lucyeobi" 굵게 + "Research" 슬레이트. 표지 상단은 얇은 잉크 헤어라인 + 왼쪽 시작점 코랄 마커(다색 띠 금지), 본문 머리말은 "LUCYEOBI RESEARCH" + 밑줄 왼쪽 코랄 마커.
-- 표지에는 차트 대신 주제에 맞는 일러스트를 넣는다(`tools/report_builder/cover_art.py`, 잉크 선화 + 코랄 포인트 1개, 연회색 배경 패널).
+- 표지는 주제 일러스트가 페이지 전체를 덮는 전면 디자인으로 만든다(`tools/report_builder/cover_art.py`의 `*_full()` + `cover_html()`). 잉크 선화 + 코랄 포인트 1개, 연회색 배경, 왼쪽 위 제목·부제, 왼쪽 아래 Researcher 이종엽·로고.
 - 파일명은 영문으로 짓는다(한글 파일명은 앱에서 열리지 않는 경우가 있음).
 - 참고 구현: `tools/report_builder/` (`make_charts.py` → 차트 PNG, `build.py` → HTML, `render.js` → PDF).

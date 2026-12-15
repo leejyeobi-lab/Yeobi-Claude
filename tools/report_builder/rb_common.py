@@ -156,6 +156,14 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-band {{ border-top:1.6px solid {NAVY} !important; }}
 .cv-band::before {{ content:""; position:absolute; left:0; top:-4.2px; width:20mm; height:6.8px; background:#E4572E; }}
 .hdr::after {{ content:""; position:absolute; left:0; bottom:-2.6px; width:12mm; height:3.6px; background:#E4572E; }}
+.cv-bg {{ position:absolute; inset:0; z-index:0; }} .cv-bg svg {{ display:block; }}
+.cover > div:not(.cv-bg) {{ z-index:1; }}
+.cv-hero {{ position:absolute; top:46mm; left:16mm; width:150mm; }}
+.cv-hero .cv-title {{ font-size:44px; }} .cv-hero .cv-sub {{ font-size:22px; margin-top:12px; }}
+.cv-foot {{ position:absolute; left:16mm; bottom:24mm; }}
+.cv-foot .cv-person {{ width:62mm; border-top:2px solid {NAVY}; padding-top:9px; }}
+.cv-foot .cv-logo {{ margin-top:12mm; }}
+.cv-foot .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin-left:-3px; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{esc(doc_title)}</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 
