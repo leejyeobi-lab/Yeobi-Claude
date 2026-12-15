@@ -22,12 +22,14 @@ def framed(chart_png, out_png, title, source):
     ft, fs = _font(True, int(9 * pt)), _font(False, int(6.5 * pt))
     pad = int(.04 * S.DPI); title_h = int(9 * pt * 1.55); gap = int(.06 * S.DPI)
     top = pad + title_h + gap; src_h = int(6.5 * pt * 1.8)
-    canvas = Image.new("RGB", (W, top + ch.height + src_h + pad), "white"); d = ImageDraw.Draw(canvas)
+    canvas = Image.new("RGB", (W, top + ch.height + int(src_h * 1.3) + pad), "white"); d = ImageDraw.Draw(canvas)
     x0 = int(S.MARGIN["left"] * S.DPI * .12)
     d.text((x0, pad), title, font=ft, fill="#222222")
     y = pad + title_h
     d.rectangle([x0, y, W - x0, y + max(2, int(.6 * pt))], fill="#BFBFBF")
     canvas.paste(ch, (0, top))
-    d.text((x0, top + ch.height + int(src_h * .15)), "자료: " + source, font=fs, fill="#555555")
+    ly = top + ch.height + int(src_h * .08)  # 자료 줄 위 연회색 선(제목 아래 선과 같은 굵기)
+    d.rectangle([x0, ly, W - x0, ly + max(2, int(.6 * pt))], fill="#BFBFBF")
+    d.text((x0, ly + int(src_h * .22)), "자료: " + source, font=fs, fill="#555555")
     canvas.save(out_png)
     return out_png

@@ -533,7 +533,7 @@ img.chart {{ width:100%; max-height:84mm; object-fit:contain; display:block; }}
 .panel .pbody > svg, .panel .pbody .duo svg {{ max-height:80mm; }}
 .duo {{ display:flex; width:100%; gap:6px; }} .duo > div {{ flex:1; }}
 .panel .pbody > .tbl, .panel .pbody > .quote {{ width:100%; }}
-.src {{ font-size:11px; color:#444; margin-top:4px; line-height:1.4; }}
+.src {{ font-size:11px; color:#444; margin-top:6px; padding-top:5px; border-top:1.2px solid #BFBFBF; line-height:1.4; }}
 .tbl {{ border-collapse:collapse; width:100%; font-size:12.2px; }}
 .tbl.big {{ font-size:13.2px; }} .tbl.big td {{ padding:9px 9px; }} .tbl.big th {{ padding:9px; }}
 .tbl th {{ background:#EDEDED; color:#222; font-weight:700; padding:6px 8px; border-top:1.2px solid {NAVY}; border-bottom:.8px solid #9A9A9A; text-align:left; }}

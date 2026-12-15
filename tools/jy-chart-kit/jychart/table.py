@@ -28,7 +28,7 @@ th{{text-align:left;font-weight:700;background:#EDEDED;padding:5px 7px;border-to
 td{{padding:4px 7px;border-bottom:.6px solid #DCDCDC;white-space:nowrap}}
 tr:last-child td{{border-bottom:1px solid #9A9A9A}}
 .c{{text-align:center}} .b{{font-weight:700}}
-.src{{font-size:10.5px;color:#555;margin-top:5px}}
+.src{{font-size:10.5px;color:#555;margin-top:6px;padding-top:5px;border-top:1.2px solid #BFBFBF}}
 </style><div class="w"><h1>{esc(title)}</h1><div class="rule"></div>
 <table>{cg}<tr>{th}</tr>{''.join(trs)}</table><div class="src">자료: {esc(source)}</div></div>'''
     tmp = os.path.splitext(out_png)[0] + '.html'

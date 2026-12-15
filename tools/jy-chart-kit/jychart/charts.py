@@ -121,4 +121,9 @@ def hbar(path, labels, values, unit=None, size=S.SIZE["B"], dec="auto", highligh
     for yy, v in zip(y, values):
         ax.text(v, yy, " " + S.fmt(v, dec) + suffix, va="center", fontsize=5.8, color=S.TEXT)
     ax.set_yticks(y, labels); ax.margins(x=.15)
+    # 긴 라벨이 잘리지 않도록 왼쪽 여백을 라벨 폭에 맞춰 넓힌다
+    fig.canvas.draw(); W = fig.get_figwidth() * fig.dpi
+    need = (max(t.get_window_extent().width for t in ax.get_yticklabels()) + 0.08 * fig.dpi) / W
+    if need > fig.subplotpars.left:
+        fig.subplots_adjust(left=min(need, .6))
     return S.save(fig, path)
