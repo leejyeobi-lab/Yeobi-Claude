@@ -258,7 +258,7 @@ PAGES.append(("cover", None, f'''
 <div class="cv-grid">
  <div class="cv-auth">
   <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
+  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M4 4 L13 15 L22 4 M13 15 V25" stroke="#1B2A41" stroke-width="3" fill="none" stroke-linecap="square"/><rect x="11" y="13" width="4" height="4" fill="#E4572E"/></svg><b>Yeobi</b><span class="wm">Research</span></div>
  </div>
  <div class="cv-main">
   <div class="cv-title">AI 크레딧 점검</div>
@@ -574,6 +574,8 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-role {{ font-size:12.5px; color:#555; letter-spacing:.6px; }}
 .cv-name {{ font-size:20px; font-weight:700; color:#111; margin-top:3px; letter-spacing:1px; }}
 .cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
+.cv-logo b {{ font-weight:700; color:{NAVY}; }} .cv-auth .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin:0 0 0 -3px; display:inline; }}
+.cv-logo {{ gap:9px !important; font-size:21px !important; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 크레딧 점검</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 

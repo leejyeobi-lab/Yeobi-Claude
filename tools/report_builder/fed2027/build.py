@@ -25,7 +25,7 @@ PAGES.append(("cover", None, f'''
 <div class="cv-grid">
  <div class="cv-auth">
   <div class="cv-person"><div class="cv-role">Researcher</div><div class="cv-name">이종엽</div></div>
-  <div class="cv-logo"><span class="mark">Y</span> Yeobi Research</div>
+  <div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M4 4 L13 15 L22 4 M13 15 V25" stroke="#1B2A41" stroke-width="3" fill="none" stroke-linecap="square"/><rect x="11" y="13" width="4" height="4" fill="#E4572E"/></svg><b>Yeobi</b><span class="wm">Research</span></div>
  </div>
  <div class="cv-main">
   <div class="cv-title">2027 연준 금리 전망</div>

@@ -141,6 +141,8 @@ ol.srcs li {{ font-size:12.4px; break-inside:avoid; }}
 .cv-role {{ font-size:12.5px; color:#555; letter-spacing:.6px; }}
 .cv-name {{ font-size:20px; font-weight:700; color:#111; margin-top:3px; letter-spacing:1px; }}
 .cv-auth .cv-logo {{ margin-top:auto; margin-bottom:6mm; }}
+.cv-logo b {{ font-weight:700; color:{NAVY}; }} .cv-auth .cv-logo .wm {{ font-size:21px; font-weight:400; color:#7D8FA6; margin:0 0 0 -3px; display:inline; }}
+.cv-logo {{ gap:9px !important; font-size:21px !important; }}
 """
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{esc(doc_title)}</title>{fonts}<style>{css}</style></head><body>{''.join(parts)}</body></html>"""
 
