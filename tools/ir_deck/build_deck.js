@@ -9,8 +9,8 @@ const SKILL = process.env.PPTX_SKILL_DIR;
 
 const THEME = {
   name: "PR IR Teal",
-  headFontFace: "맑은 고딕",
-  bodyFontFace: "맑은 고딕",
+  headFontFace: "Paperlogy 5 Medium",
+  bodyFontFace: "Paperlogy 4 Regular",
   colors: {
     dk1: "1F2A2E", lt1: "FFFFFF", dk2: "0F3D3E", lt2: "EEF4F2",
     accent1: "0F3D3E", accent2: "5E9C8F", accent3: "B8D3CB",
@@ -19,6 +19,9 @@ const THEME = {
   },
 };
 const H = THEME.colors; // 차트 등 hex 전용 옵션에 사용
+// Paperlogy는 굵기마다 별도 글꼴 → 굵게는 가짜 볼드 대신 Medium, 캡션은 Light
+const MED = "Paperlogy 5 Medium", LIGHT = "Paperlogy 3 Light", XLIGHT = "Paperlogy 2 ExtraLight";
+const BG = require("path").join(__dirname, "cover_bg.jpg");
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
@@ -32,18 +35,18 @@ const FOOT = "PharmaResearch  |  2026년 3분기 실적 발표  ·  공개 자�
 // ---------- 레이아웃 ----------
 pres.defineSlideMaster({
   title: "PR_COVER",
-  background: { color: C.text2 },
+  background: { path: BG },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.3, w: 11.5, h: 1.3, fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.75, w: 11.5, h: 0.9, fontSize: 20, color: C.accent3, valign: "top", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.9, y: 2.05, w: 7.2, h: 2.1, fontSize: 50, color: C.background1, valign: "bottom", align: "left", lineSpacingMultiple: 1.05, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.9, y: 4.35, w: 7.2, h: 0.6, fontSize: 24, fontFace: XLIGHT, color: C.accent3, valign: "top", align: "left", margin: 0 }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
   title: "PR_SECTION",
   background: { color: C.text2 },
   objects: [
-    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 2.55, w: 3, h: 0.6, fontSize: 18, bold: true, color: C.accent4 }, text: "" } },
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 3.1, w: 11.5, h: 1.1, fontSize: 36, bold: true, color: C.background1, valign: "top", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 2.55, w: 3, h: 0.6, fontSize: 18, fontFace: MED, color: C.accent4 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 3.1, w: 11.5, h: 1.1, fontSize: 36, color: C.background1, valign: "top", align: "left" }, text: "" } },
   ],
   slideNumber: { x: 12.3, y: 6.95, w: 0.6, h: 0.3, fontSize: 10, color: C.accent3, align: "right" },
 });
@@ -52,9 +55,9 @@ pres.defineSlideMaster({
   background: { color: C.background1 },
   margin: [0.5, 0.6, 0.7, 0.6],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.38, w: 12.1, h: 0.7, fontSize: 28, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.38, w: 12.1, h: 0.7, fontSize: 28, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
     { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 1.08, w: 12.1, h: 0.5, fontSize: 16, color: C.accent5, valign: "top", align: "left", margin: 0 }, text: "" } },
-    { text: { text: FOOT, options: { x: 0.6, y: 6.95, w: 10.5, h: 0.3, fontSize: 10, color: C.accent5, margin: 0 } } },
+    { text: { text: FOOT, options: { x: 0.6, y: 6.95, w: 10.5, h: 0.3, fontSize: 10, fontFace: LIGHT, color: C.accent5, margin: 0 } } },
   ],
   slideNumber: { x: 12.3, y: 6.95, w: 0.45, h: 0.3, fontSize: 10, color: C.accent5, align: "right" },
 });
@@ -91,6 +94,8 @@ function card(s, x, y, w, h, fill) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: fill || C.background2 }, line: { type: "none" }, objectName: `card${++n}` });
 }
 function txt(s, text, o) {
+  o = Object.assign({}, o);
+  if (o.bold) { o.fontFace = o.fontFace || MED; delete o.bold; }
   s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontSize: 14, color: C.text1, valign: "top" }, o, { objectName: o.objectName || `t${++n}` }));
 }
 function bullets(s, items, x, y, w, h, size) {
@@ -108,23 +113,26 @@ function content(section, title, msg) {
   return s;
 }
 function source(s, t) {
-  txt(s, t, { x: 0.6, y: 6.55, w: 12.1, h: 0.3, fontSize: 10, color: C.accent5 });
+  txt(s, t, { x: 0.6, y: 6.55, w: 12.1, h: 0.3, fontSize: 10, fontFace: LIGHT, color: C.accent5 });
 }
-const TH = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 }, align: "center" } });
-const TD = (t, o) => ({ text: String(t), options: Object.assign({ align: "center" }, o || {}) });
+const TH = (t) => ({ text: t, options: { fontFace: MED, color: C.background1, fill: { color: C.text2 }, align: "center" } });
+const TD = (t, o) => {
+  o = Object.assign({ align: "center" }, o || {});
+  if (o.bold) { o.fontFace = MED; delete o.bold; }
+  return { text: String(t), options: o };
+};
 
 // ================= 1. 표지 =================
 pres.addSection({ title: "표지" });
 {
   const s = pres.addSlide({ masterName: "PR_COVER", sectionTitle: "표지" });
-  txt(s, "PharmaResearch  |  Investor Relations", { x: 0.8, y: 0.7, w: 8, h: 0.4, fontSize: 14, color: C.accent3, charSpacing: 2 });
-  s.addText("2026년 3분기 실적 발표", { placeholder: "title" });
-  s.addText("3Q26 Earnings Release  ·  2026. 12", { placeholder: "body" });
-  // 장식: 겹친 원 (재생·세포 모티프)
-  [[9.6, 0.6, 3.2, "5E9C8F", 70], [10.7, 1.6, 2.2, "C8A96A", 55], [8.9, 2.1, 1.3, "B8D3CB", 60]].forEach(([x, y, d, c, t], i) =>
-    s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: c, transparency: t }, line: { type: "none" }, objectName: `orb${i}` }));
+  txt(s, "INVESTOR RELATIONS", { x: 0.9, y: 1.35, w: 6, h: 0.4, fontSize: 14, fontFace: LIGHT, color: C.accent4, charSpacing: 6 });
+  s.addText("2026년 3분기\n실적 발표", { placeholder: "title" });
+  s.addText("3Q26 Earnings Release", { placeholder: "body" });
+  txt(s, "PharmaResearch", { x: 0.9, y: 5.55, w: 5, h: 0.45, fontSize: 20, fontFace: MED, color: C.background1 });
+  txt(s, "2026. 12", { x: 0.9, y: 6.0, w: 5, h: 0.35, fontSize: 14, fontFace: LIGHT, color: C.accent3 });
   txt(s, "본 자료는 회사가 공개한 IR 자료와 사업보고서를 바탕으로 IR 직무 지원자(이종엽)가 작성한 샘플이며, 파마리서치의 공식 자료가 아닙니다.",
-    { x: 0.8, y: 6.55, w: 11.7, h: 0.4, fontSize: 11, color: C.accent3 });
+    { x: 0.9, y: 6.6, w: 5.6, h: 0.5, fontSize: 10, fontFace: LIGHT, color: C.accent3 });
   s.addNotes("표지. 본 자료는 회사 공식 자료가 아니라 공개 자료로 재구성한 IR 자료 작성 샘플임을 먼저 밝힌다.");
 }
 
@@ -168,7 +176,7 @@ pres.addSection({ title: "3Q26 Highlights" });
   st.forEach(([v, u, l, d], i) => {
     const x = 0.6 + i * 3.075;
     card(s, x, 1.8, 2.85, 2.2);
-    s.addText([{ text: v, options: { fontSize: 44, bold: true, color: C.text2 } }, { text: " " + u, options: { fontSize: 18, color: C.text2 } }],
+    s.addText([{ text: v, options: { fontSize: 44, fontFace: MED, color: C.text2 } }, { text: " " + u, options: { fontSize: 18, color: C.text2 } }],
       { isTextBox: true, x: x + 0.25, y: 1.95, w: 2.45, h: 0.95, margin: 0, valign: "bottom", objectName: `stat${i}` });
     txt(s, l, { x: x + 0.25, y: 2.95, w: 2.45, h: 0.4, fontSize: 15, bold: true, color: C.text1 });
     txt(s, d, { x: x + 0.25, y: 3.38, w: 2.45, h: 0.5, fontSize: 12, color: C.accent5 });
@@ -400,7 +408,7 @@ pres.addSection({ title: "Appendix" });
   sh.forEach(([v, u, l, d], i) => {
     const y = 1.85 + i * 1.5;
     card(s, 0.6, y, 5.6, 1.3, i === 1 ? C.accent6 : C.background2);
-    s.addText([{ text: v, options: { fontSize: 32, bold: true, color: C.text2 } }, { text: u, options: { fontSize: 16, color: C.text2 } }],
+    s.addText([{ text: v, options: { fontSize: 32, fontFace: MED, color: C.text2 } }, { text: u, options: { fontSize: 16, color: C.text2 } }],
       { isTextBox: true, x: 0.9, y: y + 0.15, w: 2.1, h: 1.0, margin: 0, valign: "middle", objectName: `sh${i}` });
     txt(s, l, { x: 3.1, y: y + 0.25, w: 3.0, h: 0.4, fontSize: 15, bold: true, color: C.text2 });
     txt(s, d, { x: 3.1, y: y + 0.68, w: 3.0, h: 0.4, fontSize: 12, color: C.accent5 });
@@ -424,9 +432,8 @@ pres.addSection({ title: "마무리" });
   const s = pres.addSlide({ masterName: "PR_COVER", sectionTitle: "마무리" });
   s.addText("감사합니다", { placeholder: "title" });
   s.addText("Q&A", { placeholder: "body" });
-  [[9.6, 0.6, 3.2, "5E9C8F", 70], [10.7, 1.6, 2.2, "C8A96A", 55], [8.9, 2.1, 1.3, "B8D3CB", 60]].forEach(([x, y, d, c, t], i) =>
-    s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: c, transparency: t }, line: { type: "none" }, objectName: `orbE${i}` }));
-  txt(s, "본 자료는 공개 자료를 바탕으로 작성한 IR 자료 샘플이며, 파마리서치의 공식 자료가 아닙니다.", { x: 0.8, y: 6.55, w: 11.7, h: 0.4, fontSize: 11, color: C.accent3 });
+  txt(s, "PharmaResearch  |  Investor Relations", { x: 0.9, y: 5.55, w: 6, h: 0.45, fontSize: 16, fontFace: LIGHT, color: C.accent3 });
+  txt(s, "본 자료는 공개 자료를 바탕으로 작성한 IR 자료 샘플이며, 파마리서치의 공식 자료가 아닙니다.", { x: 0.9, y: 6.6, w: 5.6, h: 0.5, fontSize: 10, fontFace: LIGHT, color: C.accent3 });
 }
 
 (async () => {
