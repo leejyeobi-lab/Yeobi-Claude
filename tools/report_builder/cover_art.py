@@ -129,6 +129,34 @@ def credit_full():
     return _page("".join(b))
 
 
+def pharma_full():
+    """재생(PN/PDRN) DNA 이중나선 + 세계로 뻗는 점 격자. 코랄 포인트는 염기쌍 1개."""
+    import math
+    b = []
+    for gx in range(800, 1100, 30):
+        for gy in range(120, 250, 28):
+            b.append(f'<circle cx="{gx}" cy="{gy}" r="2" fill="{MIST}"/>')
+    b.append(f'<line x1="460" y1="690" x2="{W}" y2="690" stroke="{MIST}" stroke-width="2"/>')
+    x0, x1, cy, amp, per = 470, 1140, 470, 105, 300
+    s1, s2, rungs = [], [], []
+    for x in range(x0, x1 + 1, 6):
+        t = (x - x0) / per * 2 * math.pi
+        s1.append(f"{x},{cy + amp * math.sin(t):.1f}"); s2.append(f"{x},{cy - amp * math.sin(t):.1f}")
+    k = 0
+    for x in range(x0 + 12, x1, 25):
+        t = (x - x0) / per * 2 * math.pi
+        ya, yb = cy + amp * math.sin(t), cy - amp * math.sin(t)
+        if abs(ya - yb) < 14:
+            continue
+        col, w = (CORAL, 7) if k == 15 else (MIST, 3.2)
+        rungs.append(f'<line x1="{x}" y1="{ya:.1f}" x2="{x}" y2="{yb:.1f}" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+        k += 1
+    b += rungs
+    b.append(f'<polyline points="{" ".join(s2)}" fill="none" stroke="{SLATE}" stroke-width="5"/>')
+    b.append(f'<polyline points="{" ".join(s1)}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    return _page("".join(b))
+
+
 LOGO = ('<div class="cv-logo"><svg width="24" height="26" viewBox="0 0 26 28"><path d="M5 3 V24 H21" stroke="#1B2A41" '
         'stroke-width="3.4" fill="none" stroke-linecap="square"/><rect x="18" y="5" width="6" height="6" fill="#E4572E"/></svg>'
         '<b>Lucyeobi</b><span class="wm">Research</span></div>')
