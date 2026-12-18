@@ -43,14 +43,22 @@ reports/          최종 보고서 (YYYYMMDD_주제.md)
 ## 보고서·차트 양식
 
 - 최종 보고서는 **애널리스트 리포트 양식 PDF**(A4 가로)로 만든다. 구성: 표지 → 목차 → Executive Summary → 섹션별 페이지(헤드라인 + 불릿 + 차트·표 2개). PDF에는 출처(Appendix)·Compliance·투자자 검증 페이지를 넣지 않는다(투자자 검증 결과는 대화로만 보고). `자료:` 줄은 기관·원출처 이름만 쓰고 일자·인용 매체는 뺀다. 상세 출처는 마크다운 보고서에 정리한다.
-- 차트·표는 **`tools/jy-chart-kit/`의 규칙(`AGENTS.md`)과 `jychart` 코드**로 만든다. 잉크 네이비 `#1B2A41` + 코랄 `#E4572E`(강조 1개만), 격자선 없음, "굵은 제목 + 연회색 선 + 차트 + 자료:" 프레임.
-- `자료:` 줄에는 원출처만 쓴다. 본문 강조는 빨강 대신 네이비 굵게.
-- 증권사 등 다른 회사의 로고·브랜드·색 체계는 쓰지 않는다.
-- 작성자는 **Researcher 이종엽**으로 표기한다(표지 왼쪽). 표지·본문에 에이전트 이름(research-strategist 등)을 쓰지 않는다.
-- 브랜드는 **Lucyeobi Research**. 로고: 잉크 네이비 L 획 + 오른쪽 위 코랄 사각, "Lucyeobi" 굵게 + "Research" 슬레이트. 표지 상단은 얇은 잉크 헤어라인 + 왼쪽 시작점 코랄 마커(다색 띠 금지), 본문 머리말은 "LUCYEOBI RESEARCH" + 밑줄 왼쪽 코랄 마커.
-- 표지는 주제 일러스트가 페이지 전체를 덮는 전면 디자인으로 만든다(`tools/report_builder/cover_art.py`의 `*_full()` + `cover_html()`). 잉크 선화 + 코랄 포인트 1개, 연회색 배경, 왼쪽 위 제목·부제, 왼쪽 아래 Researcher 이종엽·로고.
+- 차트·표는 **`tools/jy-chart-kit/`의 `jychart` 코드**로 그리되, 색·폰트는 아래 YEOBI 양식을 따른다(네이비 + 오렌지 강조 1색, 격자선 없음).
+- `자료:` 줄에는 원출처만 쓴다.
+- 양식 기준: 사용자가 준 월보 「DKW로 보는 적정 금리」(2026년 12월)와 같은 **YEOBI Research 월보 양식**. Lucyeobi 양식은 더 쓰지 않는다.
+- 폰트: Paperlogy 6 SemiBold(제목) · 5 Medium(소제목·표 머리) · 4 Regular(본문) · 3 Light(자료·주석).
+- 색: 딥 네이비(표지 배경 `#111C2E` 계열, 본문 글자·막대 네이비) + 오렌지 `#E4572E`(강조 1색) + 회색 보조. 본문은 흰 배경, 격자선 없음.
+- 표지: 네이비 전면 + 오른쪽에 옅은 동심원·가는 선 장식. 왼쪽 위 "시리즈명 | 월보명 | **날짜**" + 가는 선 → 큰 흰 제목 2줄 → 부제 1줄 → 짧은 오렌지 바. 아래 흰 띠: 왼쪽 "**YEOBI** Research", 오른쪽 "YEOBI Research | **이종엽** | YYYY년 M월".
+- 목차: 왼쪽 "Contents" + 기준일·다루는 범위 2~3줄, 오른쪽 `00`~`0N` 번호(오렌지) · 섹션 제목(핵심 숫자 포함) · 쪽번호.
+- Executive Summary: 굵은 한 줄 결론 → 2×2 번호 박스(굵은 소제목 + 3~4줄) → 하단 '핵심 대응 전략' 박스.
+- 섹션 페이지: 머리말 왼쪽 "YEOBI RESEARCH"(밑줄 왼쪽 짧은 오렌지 마커) + 오른쪽 "0N. 섹션명" → 큰 헤드라인(핵심 숫자 포함) → 굵은 요약 한 줄 → 불릿 2개(핵심 숫자 굵게, 강조는 오렌지) → 차트·표 2개 좌우 배치(각 굵은 제목, 아래 연회색 작은 "자료:"·"주:").
+- 표: 가로선만, 머리줄 굵게, 강조 셀만 오렌지.
+- 바닥글: 가는 회색 선 아래 왼쪽 쪽번호, 오른쪽 "YEOBI RESEARCH".
+- 마지막 쪽: 체크포인트 표 + 결론 박스.
+- 작성자는 **이종엽**(표지 아래 띠). 표지·본문에 에이전트 이름을 쓰지 않는다.
+- 다른 회사의 로고·브랜드·색 체계는 쓰지 않는다.
 - 파일명은 영문으로 짓는다(한글 파일명은 앱에서 열리지 않는 경우가 있음).
-- 구현: `bash tools/report_builder/setup.sh`(최초 1회) → `bash tools/report_builder/run.sh <주제폴더> reports/YYYYMMDD_Topic.pdf`. 주제폴더(`ai_credit/`, `fed2027/`)마다 `make_charts.py`·`build.py`, 공통은 `rb_common.py`·`cover_art.py`·`render.js`.
+- 구현(기존 파이프라인, 표지·머리말은 아직 Lucyeobi 디자인이라 다음 보고서 때 YEOBI 양식으로 바꿔 쓴다): `bash tools/report_builder/setup.sh`(최초 1회) → `bash tools/report_builder/run.sh <주제폴더> reports/YYYYMMDD_Topic.pdf`. 주제폴더(`ai_credit/`, `fed2027/`)마다 `make_charts.py`·`build.py`, 공통은 `rb_common.py`·`cover_art.py`·`render.js`.
 - Codex·GPT-6.3 Astra용 지침은 루트 `AGENTS.md`(이 파일과 같은 규칙), 프롬프트 예시는 `docs/ASTRA_PROMPTS.md`.
 
 ## 대형 PPT(40~50쪽) 작업 방식
